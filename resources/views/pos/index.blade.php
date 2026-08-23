@@ -12,11 +12,17 @@
         <!-- KOLOM KIRI: Daftar Menu -->
         <div class="w-2/3 p-6 overflow-y-auto flex flex-col justify-between">
             <div>
-                <!-- Header -->
-                <div class="flex justify-between items-center mb-6">
-                    <div>
-                        <h1 class="text-2xl font-bold text-red-600">Dewiza Pizza POS</h1>
-                        <p class="text-xs text-slate-500">Sistem Kasir & Manajemen Pesanan</p>
+                <!-- Header / Navbar Utama POS (Logo Bulat) -->
+                <div class="flex justify-between items-center mb-6 pb-4 border-b border-slate-200">
+                    <div class="flex items-center gap-3">
+                        <!-- Container Logo Bulat -->
+                        <div class="h-12 w-12 rounded-full overflow-hidden border-2 border-red-500 shadow-sm flex items-center justify-center bg-white">
+                            <img src="{{ asset('images/logodewizapizza.png') }}" alt="Dewiza Pizza Logo" class="h-full w-full object-cover">
+                        </div>
+                        <div>
+                            <h1 class="text-2xl font-black text-red-600 tracking-tight leading-none">Dewiza Pizza POS</h1>
+                            <p class="text-xs text-slate-500 font-medium mt-1">Sistem Kasir & Manajemen Pesanan</p>
+                        </div>
                     </div>
                     <a href="{{ route('pos.history') }}" class="px-4 py-2 bg-slate-800 hover:bg-slate-900 text-white font-semibold rounded-lg text-sm shadow transition">
                         📊 Histori & Pemasukan
@@ -123,13 +129,13 @@
                 </form>
             </div>
 
-<!-- Form Tambah Menu Baru & Tambah Kategori -->
+            <!-- Form Tambah Menu Baru & Tambah Kategori -->
             <div class="pt-4 border-t border-slate-200 mt-6">
                 <h3 class="font-bold text-xs uppercase tracking-wider text-slate-500 mb-2">Form Tambah Menu Baru</h3>
                 <form action="{{ route('menu.store') }}" method="POST" enctype="multipart/form-data" class="space-y-2">
                     @csrf
                     <input type="text" name="name" placeholder="Nama Menu (cth: Pizza Meat Lover)" required 
-                        class="w-full p-2 border border-slate-300 rounded text-xs focus:outline-none focus:ring-1 focus:ring-slate-400">
+                           class="w-full p-2 border border-slate-300 rounded text-xs focus:outline-none focus:ring-1 focus:ring-slate-400">
                     
                     <div class="grid grid-cols-2 gap-2">
                         <!-- Dropdown Kategori -->
@@ -143,19 +149,19 @@
                         </select>
 
                         <input type="number" name="price" placeholder="Harga (Rp)" required 
-                            class="w-full p-2 border border-slate-300 rounded text-xs focus:outline-none focus:ring-1 focus:ring-slate-400">
+                               class="w-full p-2 border border-slate-300 rounded text-xs focus:outline-none focus:ring-1 focus:ring-slate-400">
                     </div>
 
                     <!-- Input Nama Kategori Baru (Muncul jika opsi 'new' dipilih) -->
                     <div id="newCategoryWrapper" class="hidden">
                         <input type="text" name="new_category" id="newCategoryInput" placeholder="Masukkan Nama Kategori Baru (cth: Snacking)" 
-                            class="w-full p-2 border border-red-300 bg-red-50 rounded text-xs focus:outline-none focus:ring-1 focus:ring-red-400">
+                               class="w-full p-2 border border-red-300 bg-red-50 rounded text-xs focus:outline-none focus:ring-1 focus:ring-red-400">
                     </div>
 
                     <div>
                         <label class="block text-[10px] text-slate-500 mb-1">Unggah Gambar Menu</label>
                         <input type="file" name="image" accept="image/*" 
-                            class="w-full text-xs text-slate-500 file:mr-2 file:py-1 file:px-2 file:rounded file:border-0 file:text-xs file:font-semibold file:bg-slate-100 file:text-slate-700 hover:file:bg-slate-200">
+                               class="w-full text-xs text-slate-500 file:mr-2 file:py-1 file:px-2 file:rounded file:border-0 file:text-xs file:font-semibold file:bg-slate-100 file:text-slate-700 hover:file:bg-slate-200">
                     </div>
 
                     <button type="submit" class="w-full py-2 bg-slate-800 hover:bg-slate-900 text-white rounded text-xs font-semibold transition">
@@ -163,10 +169,11 @@
                     </button>
                 </form>
             </div>
+        </div>
+    </div>
 
-    <!-- JavaScript Logic Keranjang Kasir -->
+    <!-- JavaScript Logic Keranjang Kasir & Filter -->
     <script>
-
         function toggleNewCategoryInput(val) {
             let wrapper = document.getElementById('newCategoryWrapper');
             let input = document.getElementById('newCategoryInput');
@@ -178,6 +185,7 @@
                 input.required = false;
             }   
         }
+
         let cart = [];
 
         function addToCart(id, name, price) {

@@ -9,14 +9,20 @@
 <body class="bg-slate-100 text-slate-800 font-sans p-8 antialiased">
     <div class="max-w-6xl mx-auto">
         
-        <!-- Header & Navigasi Utama -->
-        <div class="flex justify-between items-center mb-6">
-            <div>
-                <h1 class="text-2xl font-bold text-slate-800">Histori Transaksi & Pemasukan</h1>
-                <p class="text-xs text-slate-500">Rekapitulasi seluruh transaksi kasir Dewiza Pizza</p>
+        <!-- Header & Navigasi Utama (Logo Bulat) -->
+        <div class="flex justify-between items-center mb-6 pb-4 border-b border-slate-200">
+            <div class="flex items-center gap-3">
+                <!-- Container Logo Bulat -->
+                <div class="h-12 w-12 rounded-full overflow-hidden border-2 border-red-500 shadow-sm flex items-center justify-center bg-white">
+                    <img src="{{ asset('images/logodewizapizza.png') }}" alt="Dewiza Pizza Logo" class="h-full w-full object-cover">
+                </div>
+                <div>
+                    <h1 class="text-2xl font-bold text-slate-800 tracking-tight leading-none">Dewiza Pizza</h1>
+                    <p class="text-xs text-slate-500 font-medium mt-1">Histori Transaksi & Laporan Pemasukan</p>
+                </div>
             </div>
             <div class="flex gap-2">
-                <!-- Tombol Export Excel (membawa parameter filter tanggal yang sedang aktif) -->
+                <!-- Tombol Export Excel -->
                 <a href="{{ route('pos.export', ['start_date' => request('start_date'), 'end_date' => request('end_date')]) }}" 
                    class="px-4 py-2 bg-emerald-600 hover:bg-emerald-700 text-white font-semibold rounded-lg text-sm transition shadow flex items-center gap-2">
                     📊 Export Excel
